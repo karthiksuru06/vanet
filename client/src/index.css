@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cyber-navy: #0f172a;
+  --color-cyber-cyan: #06b6d4;
+  --color-cyber-red: #ef4444;
+  --color-cyber-dark: #020617;
+
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --background-image-cyber-grid: radial-gradient(circle, rgba(6, 182, 212, 0.1) 1px, transparent 1px);
+}
+
+:root {
+  /* Keep standard vars if needed for raw css usage, but tailwind classes use the @theme */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  overflow: hidden;
+  /* Prevent scroll for the dashboard feel */
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-slate-900/60 backdrop-blur-xl border border-white/10 shadow-xl;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+  }
+
+  .border-glow {
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.3);
+  }
+}
+
+/* Custom scrollbar for terminal/logs */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #06b6d4;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #22d3ee;
+}

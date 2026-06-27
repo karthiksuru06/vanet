@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VANET Anomaly Detection - Human-Centric Premium Poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --navy: #0f172a;
+    --navy-light: #1e293b;
+    --cyan: #0ea5e9;
+    --cyan-glow: #0284c7;
+    --cyan-pale: #f0f9ff;
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-400: #94a3b8;
+    --red: #ef4444;
+    --white: #ffffff;
+    --border: rgba(15, 23, 42, 0.08);
+  }
+
+  @page {
+    size: 420mm 297mm landscape;
+    margin: 0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    width: 420mm;
+    height: 297mm;
+    background: var(--bg);
+    color: var(--navy);
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow: hidden;
+    position: relative;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Decorative Accents */
+  body::before {
+    content: '';
+    position: absolute;
+    top: -50mm; right: -50mm; width: 150mm; height: 150mm;
+    background: radial-gradient(circle, var(--cyan-pale) 0%, transparent 70%);
+    z-index: 1;
+  }
+
+  .poster-layout {
+    width: 420mm;
+    height: 297mm;
+    padding: 12mm;
+    display: grid;
+    grid-template-columns: 100mm 1fr 100mm;
+    grid-template-rows: auto 1fr auto;
+    gap: 10mm;
+    position: relative;
+    z-index: 10;
+  }
+
+  /* ===== HEADER SECTION ===== */
+  .header {
+    grid-column: 1 / 4;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 3.5px solid var(--navy);
+    padding-bottom: 8mm;
+    margin-bottom: 2mm;
+  }
+
+  .brand { display: flex; flex-direction: column; gap: 2mm; }
+  .uni-badge { font-family: 'Outfit'; font-size: 11pt; font-weight: 800; color: var(--cyan); text-transform: uppercase; letter-spacing: 2.5px; }
+  .main-title { font-family: 'Outfit'; font-size: 34pt; font-weight: 800; line-height: 1.1; color: var(--navy); letter-spacing: -1px; }
+  .main-title span { color: var(--cyan); }
+
+  .leadership-card {
+    background: var(--gray-50); border: 2px solid var(--navy); padding: 5mm 8mm; border-radius: 4px;
+    display: flex; gap: 10mm; box-shadow: 6px 6px 0px var(--navy);
+  }
+  .lead-person h4 { font-size: 8.5pt; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.6; margin-bottom: 2mm; }
+  .lead-person p { font-size: 11pt; font-weight: 700; color: var(--navy); }
+  .lead-person span { display: block; font-size: 9pt; font-weight: 400; color: var(--gray-400); margin-top: 0.5mm; }
+
+  /* ===== LEFT COLUMN ===== */
+  .col-l { grid-column: 1; display: flex; flex-direction: column; gap: 10mm; }
+
+  .section { display: flex; flex-direction: column; gap: 5mm; }
+  .sec-title { font-family: 'Outfit'; font-size: 15pt; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 4mm; }
+  .sec-title::after { content: ''; flex: 1; height: 1.5px; background: var(--gray-200); }
+  
+  .narrative { font-size: 12pt; line-height: 1.6; color: var(--navy-light); text-align: justify; }
+  .narrative b { color: var(--cyan); font-weight: 700; }
+
+  .obj-grid { display: flex; flex-direction: column; gap: 4mm; }
+  .obj-item { display: flex; gap: 4mm; align-items: flex-start; }
+  .obj-bullet { width: 6mm; height: 6mm; background: var(--navy); color: var(--white); border-radius: 50%; text-align: center; font-size: 9pt; line-height: 6mm; font-weight: 700; flex-shrink: 0; }
+  .obj-text { font-size: 11pt; line-height: 1.4; color: var(--navy-light); padding-top: 0.5mm; }
+
+  /* ===== CENTER COLUMN ===== */
+  .col-c { grid-column: 2; display: flex; flex-direction: column; gap: 10mm; }
+
+  /* Visual Architecture Display */
+  .viz-box {
+    background: var(--white); border: 1.5px solid var(--gray-200); border-radius: 12px; padding: 10mm; position: relative;
+    box-shadow: 0 15px 30px -10px rgba(0,0,0,0.05); overflow: hidden;
+  }
+  .viz-tag { position: absolute; top: 0; left: 0; background: var(--navy); color: var(--white); font-size: 7.5pt; padding: 1.5mm 4mm; text-transform: uppercase; font-family: 'Fira Code'; font-weight: 600; border-radius: 0 0 8px 0; }
+  
+  .arch-visual { display: flex; flex-direction: column; gap: 6mm; align-items: center; margin-top: 4mm; }
+  .arch-step {
+    width: 100%; border: 1.5px solid var(--navy); padding: 4mm; border-radius: 8px; text-align: center;
+    background: var(--white); position: relative; transition: all 0.2s ease;
+  }
+  .arch-step.active { background: var(--cyan); border-color: var(--cyan); color: var(--white); }
+  .arch-step.active p { color: rgba(255,255,255,0.8); }
+  .arch-step h5 { font-size: 11pt; font-weight: 800; margin-bottom: 0.5mm; }
+  .arch-step p { font-size: 9pt; color: var(--gray-400); margin: 0; }
+  .arch-arrow { font-size: 14pt; color: var(--navy); line-height: 1; opacity: 0.2; }
+
+  /* HUD Stats */
+  .stats-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin: 4mm 0; }
+  .stat-card { 
+    background: var(--gray-50); border: 1.5px solid var(--gray-200); padding: 6mm 2mm; text-align: center; border-radius: 10px;
+    border-bottom: 4px solid var(--cyan);
+  }
+  .stat-val { font-family: 'Outfit'; font-size: 26pt; font-weight: 800; color: var(--navy); display: block; line-height: 1; margin-bottom: 2mm; }
+  .stat-lab { font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--cyan); }
+
+  /* Modern Professional Bars */
+  .performance-viz { display: flex; flex-direction: column; gap: 4mm; }
+  .perf-row { display: flex; align-items: center; gap: 4mm; }
+  .perf-label { font-size: 10pt; width: 35mm; font-weight: 600; color: var(--navy-light); }
+  .perf-bar-housing { flex: 1; height: 8mm; background: var(--gray-100); border-radius: 4px; overflow: hidden; }
+  .perf-fill { height: 100%; background: linear-gradient(90deg, var(--navy) 0%, var(--cyan) 100%); }
+  .perf-data { font-family: 'Fira Code'; font-size: 9pt; color: var(--cyan); font-weight: 600; min-width: 15mm; text-align: right; }
+
+  /* ===== RIGHT COLUMN ===== */
+  .col-r { grid-column: 3; display: flex; flex-direction: column; gap: 10mm; }
+
+  .innovation-cards { display: grid; grid-template-columns: 1fr; gap: 5mm; }
+  .innov-item {
+    background: var(--cyan-pale); border-radius: 8px; padding: 6mm; border-left: 5px solid var(--cyan);
+  }
+  .innov-item h6 { font-family: 'Outfit'; font-size: 11pt; font-weight: 800; color: var(--navy); margin-bottom: 2mm; }
+  .innov-item p { font-size: 10pt; line-height: 1.5; color: var(--navy-light); }
+
+  .formula-hud {
+    background: var(--navy); border-radius: 8px; padding: 8mm; color: var(--white); text-align: center;
+    font-family: 'Fira Code', monospace; font-size: 13pt; margin: 2mm 0; position: relative;
+  }
+  .formula-hud::before { content: 'COMPUTATION CORE'; position: absolute; top: 2mm; left: 0; right: 0; font-size: 7.5pt; opacity: 0.3; letter-spacing: 2px; }
+
+  .pipeline-viz { display: flex; flex-direction: column; gap: 3.5mm; }
+  .pipe-unit { display: flex; align-items: center; gap: 4mm; background: var(--gray-50); border: 1px solid var(--gray-200); padding: 3mm 4mm; border-radius: 6px; }
+  .pipe-badge { width: 8mm; height: 8mm; background: var(--cyan); color: var(--white); border-radius: 4px; font-weight: 800; font-size: 11pt; text-align: center; line-height: 8mm; }
+  .pipe-content h6 { font-size: 9.5pt; font-weight: 700; color: var(--navy); }
+  .pipe-content p { font-size: 8.5pt; color: var(--gray-400); }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    grid-column: 1 / 4;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-top: 1.5px solid var(--gray-200); padding-top: 8mm;
+  }
+  .footer-col h5 { font-size: 8.5pt; text-transform: uppercase; color: var(--cyan); letter-spacing: 1px; margin-bottom: 2mm; }
+  .footer-col p { font-size: 10pt; font-weight: 600; line-height: 1.4; color: var(--navy-light); }
+
+  /* Print specific Adjustments */
+  @media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .poster-layout { width: 420mm; height: 297mm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="poster-layout">
+  
+  <!-- HEADER -->
+  <header class="header">
+    <div class="brand">
+      <div class="uni-badge">GITAM &middot; Computer Science & Engineering</div>
+      <h1 class="main-title">
+        Real-Time <span>Anomaly Detection</span> in VANETs<br>Using Unsupervised <span>Deep Learning</span>
+      </h1>
+    </div>
+
+    <div class="leadership-card">
+      <div class="lead-person">
+        <h4>Lead Researcher</h4>
+        <p>Karthik <span>(2212XXXXXX)</span></p>
+      </div>
+      <div class="lead-person">
+        <h4>Team Members</h4>
+        <p>Member 2 & 3<span>Collaborators, B.Tech CSE</span></p>
+      </div>
+      <div class="lead-person">
+        <h4>Project Supervision</h4>
+        <p>Dr. / Prof. Guide Name <span>Asst. Professor, Dept of CSE</span></p>
+      </div>
+    </div>
+  </header>
+
+  <!-- COLUMN LEFT: NARRATIVE -->
+  <div class="col-l">
+    
+    <section class="section">
+      <h2 class="sec-title">Abstract Case</h2>
+      <p class="narrative">
+        Vehicular Ad-hoc Networks (VANETs) represent the nervous system of future transit. However, they are vulnerable to <b>Position Falsification</b>—where malicious nodes spoof GPS data to cause chaos. Traditional security relies on "known signatures," leaving them blind to <b>Zero-Day attacks</b>. We built a system that doesn't look for hackers; it looks for deviations in reality.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2 class="sec-title">Proposed Framework</h2>
+      <p class="narrative">
+        Our framework employs an <b>LSTM-Autoencoder</b>. By training only on "Normal Behavior," the model internalizes the baseline physics of the road. Any trajectory that defies kinetic reality—such as impossible jumps or velocity noise—is flagged instantly through its high <b>Reconstruction Loss</b>. 
+      </p>
+    </section>
+
+    <section class="section">
+      <h2 class="sec-title">Primary Objectives</h2>
+      <div class="obj-grid">
+        <div class="obj-item"><div class="obj-bullet">1</div><div class="obj-text"><b>Unsupervised Intuition:</b> Model normalcy without needing attack labels.</div></div>
+        <div class="obj-item"><div class="obj-bullet">2</div><div class="obj-text"><b>Live HUD Awareness:</b> Sub-200ms real-time monitoring of 500+ nodes.</div></div>
+        <div class="obj-item"><div class="obj-bullet">3</div><div class="obj-text"><b>Safety Integrity:</b> Achieve &gt;95% accuracy in adversary detection.</div></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- COLUMN CENTER: VISUALS -->
+  <div class="col-c">
+    
+    <!-- HUD ARCHITECTURE -->
+    <div class="viz-box">
+      <div class="viz-tag">System Architecture [VER_3.2]</div>
+      <div class="arch-visual">
+        <div class="arch-step">
+          <h5>Presentation Layer (React 19)</h5>
+          <p>Real-time vehicle HUD &middot; Threat Telemetry &middot; Alerts</p>
+        </div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-step active">
+          <h5>Intelligence Layer (TensorFlow)</h5>
+          <p>LSTM-Autoencoder &middot; Trajectory Scoring &middot; Thresholds</p>
+        </div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-step">
+          <h5>Execution Layer (FastAPI)</h5>
+          <p>Simulation Engine &middot; Vehicle Swarm Orchestrator</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- HUD STATS -->
+    <div class="stats-board">
+      <div class="stat-card"><span class="stat-val">96.5%</span><span class="stat-lab">Global Accuracy</span></div>
+      <div class="stat-card"><span class="stat-val">94.2%</span><span class="stat-lab">F1-Safety Score</span></div>
+      <div class="stat-card"><span class="stat-val">&lt;5%</span><span class="stat-lab">FPR Tolerance</span></div>
+      <div class="stat-card"><span class="stat-val">0.11</span><span class="stat-lab">Detection τ</span></div>
+    </div>
+
+    <!-- PERFORMANCE TRACK -->
+    <div class="viz-box">
+      <div class="viz-tag">Latency Scale Analysis</div>
+      <div class="performance-viz">
+        <div class="perf-row"><span class="perf-label">10 Node Swarm</span><div class="perf-bar-housing"><div class="perf-fill" style="width: 15%"></div></div><span class="perf-data">12.5ms</span></div>
+        <div class="perf-row"><span class="perf-label">100 Node Swarm</span><div class="perf-bar-housing"><div class="perf-fill" style="width: 40%"></div></div><span class="perf-data">35.2ms</span></div>
+        <div class="perf-row"><span class="perf-label">500 Node Swarm</span><div class="perf-bar-housing"><div class="perf-fill" style="width: 90%"></div></div><span class="perf-data">89.4ms</span></div>
+      </div>
+      <p style="font-size:8pt; text-align:center; color:var(--gray-400); margin-top:4mm;">Inference performance across increasing vehicular density.</p>
+    </div>
+
+  </div>
+
+  <!-- COLUMN RIGHT: INNOVATION -->
+  <div class="col-r">
+    
+    <section class="section">
+      <h2 class="sec-title">Novelty & Differentiation</h2>
+      <div class="innovation-cards">
+        <div class="innov-item">
+          <h6>Zero-Day Immunity</h6>
+          <p>Detects spoofing patterns never seen during model training by identifying deviations from normal physics.</p>
+        </div>
+        <div class="innov-item">
+          <h6>Spatio-Temporal Sync</h6>
+          <p>LSTM architecture captures impossible kinetic jumps across sequential BSM time-series data.</p>
+        </div>
+        <div class="innov-item">
+          <h6>Batch Linear Scaling</h6>
+          <p>Optimized model inference supports urban-density traffic (500+ vehicles) without system lag.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="formula-hud">MSE Loss = ‖Y - ŷ‖²</div>
+
+    <section class="section">
+      <h2 class="sec-title">Detection Workflow</h2>
+      <div class="pipeline-viz">
+        <div class="pipe-unit"><div class="pipe-badge">1</div><div class="pipe-content"><h6>Buffer</h6><p>Slide 10-step trajectory window</p></div></div>
+        <div class="pipe-unit"><div class="pipe-badge">2</div><div class="pipe-content"><h6>Infer</h6><p>Project into latent memory</p></div></div>
+        <div class="pipe-unit"><div class="pipe-badge">3</div><div class="pipe-content"><h6>Flag</h6><p>Identify anomalies &gt; 0.1114 MSE</p></div></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-col">
+      <h5>Department Authority</h5>
+      <p>GITAM School of CSE &middot; Hyderabad Campus<br>Academic Year Project Expo 2026</p>
+    </div>
+    <div class="footer-col" style="text-align:center;">
+      <h5>Development Source</h5>
+      <p style="font-family:'Fira Code'; font-size:9pt; color:var(--navy);">gitlab.com/karthik/vanet-sec-v2</p>
+    </div>
+    <div class="footer-col" style="text-align:right;">
+      <h5>Primary Project Lead</h5>
+      <p>KARTHIK & TEAM<br>B.Tech Final Year, Computer Science</p>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
